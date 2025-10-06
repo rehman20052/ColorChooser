@@ -20,17 +20,17 @@ public class ColorChooserController {
     @FXML private Rectangle colorRectangle;
 
     public void initialize() {
-        // Format converter for slider <-> text field binding
+        // Format converter for slider
         StringConverter<Number> intConverter = new NumberStringConverter();
         StringConverter<Number> doubleConverter = new NumberStringConverter();
 
-        // 🔁 Bidirectional bindings (slider <-> text field)
+        // Bidirectional bindings
         redTextField.textProperty().bindBidirectional(redSlider.valueProperty(), intConverter);
         greenTextField.textProperty().bindBidirectional(greenSlider.valueProperty(), intConverter);
         blueTextField.textProperty().bindBidirectional(blueSlider.valueProperty(), intConverter);
         alphaTextField.textProperty().bindBidirectional(alphaSlider.valueProperty(), doubleConverter);
 
-        // 🔁 Live rectangle color update whenever any slider changes
+        // Live rectangle color update whenever any slider changes
         redSlider.valueProperty().addListener((obs, oldVal, newVal) -> updateColor());
         greenSlider.valueProperty().addListener((obs, oldVal, newVal) -> updateColor());
         blueSlider.valueProperty().addListener((obs, oldVal, newVal) -> updateColor());
